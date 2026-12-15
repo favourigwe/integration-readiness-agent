@@ -23,7 +23,13 @@ python evaluate.py
 python -m streamlit run app.py
 ```
 
-For optional **Custom review**, set `OPENAI_API_KEY` privately in the environment or in `.streamlit/secrets.toml` and restart Streamlit. Each analysis can incur charges. The app sends the partner name, goal and pasted excerpts to OpenAI. Remove credentials and sensitive records first. The optional source reference stays local and the app never fetches the URL. Leave the key unset for a public example-only deployment.
+For optional **Custom review**, set `OPENAI_API_KEY` privately in the environment or in `.streamlit/secrets.toml` and launch the app locally with the command below. The app requires both the opt-in flag and a loopback bind address. Keep the flag unset on hosted deployments.
+
+```sh
+ENABLE_LOCAL_REVIEWS=1 python -m streamlit run app.py --server.address 127.0.0.1
+```
+
+Each analysis can incur charges. The app sends the partner name, goal and pasted excerpts to OpenAI. Remove credentials and sensitive records first. The optional source reference stays local and the app never fetches the URL. Leave the key unset for a public example-only deployment.
 
 ## How a review works
 
@@ -42,7 +48,7 @@ A real quote can still support the wrong conclusion. For example, a scope descri
 
 ## V3.1 evaluation
 
-The 16 automated tests cover review behavior and evaluation logic. The offline run replays supplied answers through the application and scorer. All 24 offline cases passed. This checks that the software handles known responses as expected.
+The 17 automated tests cover review behavior and evaluation logic. The offline run replays supplied answers through the application and scorer. All 24 offline cases passed. This checks that the software handles known responses as expected.
 
 The **live benchmark** used 24 synthetic scenarios with seven checks each. It covered complete and missing documentation, contradictions, irrelevant text and instructions embedded in source notes.
 
