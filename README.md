@@ -1,93 +1,70 @@
 # Integration Readiness Agent
 
-An AI-powered prototype that structures partner API information into an integration readiness brief, surfaces missing context, and identifies where human action is still required.
+Can a team start planning a partner integration? This Python and Streamlit app turns API documentation into a planning recommendation, the passages behind it, and questions for the partner.
 
-## Live Demo
+[Open the hosted demo](https://integration-readiness-agent.streamlit.app/) · [Evaluation guide](evaluation/GUIDE.md) · [PayFlow case study](evaluation/PayFlow.md)
 
-[Try the Integration Readiness Agent](https://integration-readiness-agent.streamlit.app)
+## Try it without an API key
 
-## Why I Built This
+Choose **Commerce → All evidence → Permissions**. The notes mention scopes but leave the exact permissions open. Switch to **Next steps** to see what to ask. Add Commerce and Logistics to the comparison, then try Scheduling to see how missing authentication evidence changes the recommendation.
 
-Integration planning often requires information scattered across API documentation, authentication requirements, permissions, testing environments, event systems, and platform constraints.
+The three examples use curated findings. Shopify notes are illustrative. Parcel Lane and Studio Desk are fictional. Export a review as JSON or save its follow-up notes. Comparisons last for the current session.
 
-I built this prototype to explore how an AI agent could help organize that information into a consistent context layer while avoiding unsupported assumptions. When the supplied source material does not establish something, the agent is instructed to mark it as unknown and surface the issue for human review.
+## Run locally
 
-## How It Works
+Use Python 3.11 or later. From the repository root on macOS or Linux, run
 
-The user provides:
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m unittest -v
+python evaluate.py
+python -m streamlit run app.py
+```
 
-- An integration partner
-- A business use case
-- Developer documentation or source material
+For optional **Custom review**, set `OPENAI_API_KEY` privately in the environment or in `.streamlit/secrets.toml` and restart Streamlit. Each analysis can incur charges. The app sends the partner name, goal and pasted excerpts to OpenAI. Remove credentials and sensitive records first. The optional source reference stays local and the app never fetches the URL. Leave the key unset for a public example-only deployment.
 
-The agent analyzes the supplied information and produces a structured readiness brief covering:
+## How a review works
 
-- API and documentation
-- Authentication
-- Permissions and scopes
-- Developer and test access
-- Events and webhooks
-- Relevant data and resources
-- Technical constraints
-- Missing information
-- Human actions required
+1. [app.py](app.py) collects the review and displays findings for API, authentication, permissions, testing, delivery, data and limits.
+2. [readiness.py](readiness.py) numbers the source passages. For custom reviews, GPT-5.4 mini returns a structured label, passage IDs and a follow-up for each area.
+3. Python validates references and retrieves the original text. A delivery claim based on generic webhook support is downgraded to Partial when the heuristic finds no event identifier or polling interval.
+4. Python computes the stage. A human reviewer decides whether the evidence supports the recommendation.
 
-It then classifies the integration as:
+| Decision | Rule |
+| --- | --- |
+| Discovery needed | API, authentication or data is Unknown |
+| Ready for technical planning | Each of those three has some evidence and at least one of the seven checks remains open |
+| Ready for implementation planning | All seven checks are Confirmed |
 
-- Ready for Implementation Planning
-- Ready for Technical Planning
-- Not Ready
+A real quote can still support the wrong conclusion. For example, a scope describes what an application can access. It may say nothing about how the application authenticates. The delivery heuristic can also mistake an unrelated token for an event name.
 
-## Human-in-the-Loop Approach
+## V3.1 evaluation
 
-The prototype is intentionally designed not to treat AI output as automatically complete.
+The 16 automated tests cover review behavior and evaluation logic. The offline run replays supplied answers through the application and scorer. All 24 offline cases passed. This checks that the software handles known responses as expected.
 
-It distinguishes between information supported by the supplied source material and decisions that still require human input. Unknown information remains unknown rather than being filled in with assumptions.
+The **live benchmark** used 24 synthetic scenarios with seven checks each. It covered complete and missing documentation, contradictions, irrelevant text and instructions embedded in source notes.
 
-## Example: Shopify
+| Measure | Agreement with the reference answers | Rate |
+| --- | ---: | ---: |
+| Requirement labels | 155 / 168 | 92.3% |
+| Evidence selection and text | 158 / 168 | 94.0% |
+| Planning stage | 20 / 24 | 83.3% |
+| Entire scenario | 17 / 24 | 70.8% |
 
-The current demo uses Shopify as an example integration partner.
+These figures come from one recorded live run, resumed after case 05 raised a ValueError. That error counts as seven missed labels, seven missed evidence checks and one missed stage. Six other cases had discrepancies. A single mismatch prevents a full case pass. Several scenarios share source material, so the scores describe this set only.
 
-Using supplied Shopify developer information, the agent can identify established integration context such as the GraphQL Admin API, access-token authentication, access scopes, development stores, webhooks, API versioning, and query-cost constraints.
+[Evaluate.py](evaluate.py) scores findings against [the cases](evaluation/cases.json) and saves reports locally. [Resume_eval.py](resume_eval.py) inspects the latest full-suite live run by default. Live requests require an explicit `--live` flag and incur costs. See the [guide](evaluation/GUIDE.md) for the scoring rules and commands.
 
-It also surfaces unresolved questions such as the exact authorization flow, required access scopes, webhook topics, and protected customer data requirements.
+## Open engineering questions
 
-This allows the prototype to conclude that the example is ready for technical planning while still identifying what must be resolved before implementation planning.
+- How should the agent distinguish a documented sandbox from documented access instructions? Three live cases used the expected passage but differed on the Testing label.
+- Can the agent consistently recognize missing authentication and missing field definitions? In case 22, a mistaken authentication finding changed the planning stage. The result alone cannot establish whether the embedded instruction caused the error.
+- How can the evaluator preserve useful validation diagnostics without storing private input?
 
-## Tech Stack
+## Development
 
-- Python
-- Streamlit
-- OpenAI API
-- JSON structured output
-- Git and GitHub
+Favour Igwe · Artificial Intelligence & Robotics
 
-## Design Principles
-
-- Use only the supplied source material
-- Do not invent missing technical details
-- Preserve uncertainty when information is incomplete
-- Separate AI-resolved context from human-required decisions
-- Produce a consistent structure that could be compared across integration partners
-
-## Current Scope
-
-This is a prototype focused on integration research and readiness assessment. It does not build or deploy the integration itself.
-
-The current version analyzes developer information supplied to the application rather than autonomously crawling external documentation.
-
-## Future Improvements
-
-Potential next steps include:
-
-- Retrieving developer documentation directly from approved sources
-- Adding source-level citations to individual findings
-- Comparing readiness across multiple integration partners
-- Tracking changes in partner API requirements
-- Measuring time from integration request to technical readiness
-
-## Author
-
-**Favour Igwe**
-
-Artificial Intelligence & Robotics student interested in AI products, APIs, connected systems, and product operations.
+I developed this project with AI coding assistance and tested it locally using synthetic partner documents. The live benchmark gives me a baseline for comparing future changes.
