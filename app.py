@@ -1,343 +1,140 @@
-import streamlit as st
-from openai import OpenAI
 import json
-client = OpenAI(api_key=st.secrets["OPENAI_API_KEY"])
+import os
+import streamlit as st
+from openai import OpenAI, OpenAIError
+from readiness import AREAS, SAMPLES, analyze, assess, sample
 
-st.set_page_config(
-    page_title="Integration Readiness Agent",
-    page_icon="🔗",
-    layout="wide"
-)
-
-st.title("Integration Readiness Agent")
-
-st.write(
-    "Structure developer information for a prospective integration, "
-    "surface missing context, and identify where human action is still required."
-)
-
-st.divider()
-
-partner = st.text_input(
-    "Integration Partner",
-    value="Shopify"
-)
-
-business_use_case = st.text_area(
-    "Business Use Case",
-    value=(
-        "Provide commerce and customer signals from Shopify "
-        "to a downstream marketing platform."
-    )
-)
-
-documentation = st.text_input(
-    "Developer Documentation",
-    value="https://shopify.dev/docs"
-)
-
-
-source_material = st.text_area(
-    "Documentation / Source Material",
-    value=(
-        "Shopify's primary Admin API is the GraphQL Admin API. "
-        "Authentication uses access tokens, while the authorization flow depends "
-        "on the app architecture and distribution method. Shopify uses access "
-        "scopes to control permissions. Development stores can be used for testing. "
-        "Shopify supports webhooks for event-driven integrations. Relevant resources "
-        "include customers, orders, products, inventory, and metafields. GraphQL "
-        "requests are subject to calculated query-cost rate limits. Shopify releases "
-        "API versions quarterly. Access to protected customer data may require "
-        "additional review depending on the data and app."
-    ),
-    height=180
-)
-
-analyze = st.button(
-    "Analyze Integration",
-    type="primary"
-)
-
-if analyze:
-    if not source_material.strip():
-        st.error("Please provide documentation or source material before analyzing.")
-    else:
-        with st.spinner("Analyzing integration readiness..."):
+from html import escape
+st.set_page_config(page_title="Integration Readiness Agent", page_icon="🔗", layout="wide")
+st.markdown("""
+<style>
+.block-container{max-width:1190px;padding-top:4rem;padding-bottom:3rem}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:21px;letter-spacing:-.6px}
+.mark{background:#086e65;color:white;border-radius:11px;padding:4px 10px;font-size:23px}
+.eyebrow{font:600 11px monospace;letter-spacing:1.3px;text-transform:uppercase}
+.summary{display:grid;grid-template-columns:1.4fr 1fr;gap:25px;padding:26px 30px;
+border-radius:18px;background:linear-gradient(112deg,#10283f,#123f4a);color:white;align-items:center}
+.summary .eyebrow{color:#8ae4d4}
+.stage{font-size:clamp(22px,2vw,30px);font-weight:700;line-height:1.2;margin:10px 0}
+.detail{font-size:15px;color:#deeaef;overflow-wrap:anywhere}
+.scale{display:flex;gap:4px;margin:14px 0;border-radius:6px;overflow:hidden}
+.scale i{height:10px;flex:1}
+.stats{display:flex;justify-content:space-between;font-size:14px;gap:7px;flex-wrap:wrap}
+.stats b{font-size:20px;margin-right:4px}
+.findings{background:white;border-radius:13px;border:1px solid #dce5eb;overflow:hidden}
+.finding{display:grid;grid-template-columns:135px 112px 1fr;align-items:baseline;
+padding:16px 19px;gap:8px;font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.finding+.finding{border-top:1px solid #e6edf1}
+.flag{font-weight:600;font-size:13px;padding:3px 10px;border-radius:20px;width:fit-content}
+.Confirmed{background:#dbf5ee;color:#006555}
+.Partial{background:#fff1cf;color:#844800}
+.Unknown{background:#f1eaff;color:#5b4091}
+@media(max-width:740px){.summary{grid-template-columns:1fr;padding:18px}.finding{grid-template-columns:1fr auto}.finding div{grid-column:1/-1}.brand{font-size:17px}}
+</style>
+<div class="brand"><span class="mark">⇄</span>Integration Readiness Agent</div>
+""", unsafe_allow_html=True)
+st.caption("Review partner documentation, verify the evidence and identify open questions.")
+history = st.session_state.setdefault("history", [])
+choice = st.radio("Scenario", [*SAMPLES, "Custom review"], horizontal=True, label_visibility="collapsed")
+report = None
+if choice in SAMPLES:
+    partner, goal, source, rows = sample(choice)
+    report = dict(partner=partner, goal=goal, mode="Example", **assess(source, rows))
+else:
+    with st.expander("Custom review · Enter partner details", expanded=True):
+        st.subheader("Review your own notes")
+        key = os.getenv("OPENAI_API_KEY")
+        if not key:
             try:
-                prompt = f"""
-You are an Integration Readiness Agent.
+                key = st.secrets.get("OPENAI_API_KEY")
+            except (FileNotFoundError, KeyError):
+                key = None
+        partner = st.text_input("Partner", max_chars=100).strip()
+        goal = st.text_area("What should the integration do?", max_chars=600).strip()
+        ref = st.text_input("Source reference (optional, never fetched)", max_chars=500).strip()
+        source = st.text_area("Paste documentation excerpts", height=220, max_chars=25000).strip()
+        st.caption("Analysis sends the partner, goal and excerpts to OpenAI. Remove credentials and private data first.")
+        if not key:
+            st.info("Set OPENAI_API_KEY in the environment or Streamlit secrets to enable custom reviews.")
+        inputs = (partner, goal, ref, source)
+        if st.button("Analyze integration", type="primary", disabled=not key):
+            st.session_state.pop("latest", None)
+            if not all((partner, goal, source)):
+                st.warning("Enter a partner, goal and source notes.")
+            else:
+                try:
+                    with st.spinner("Checking the source against seven requirements…"):
+                        result = analyze(OpenAI(api_key=key, timeout=45, max_retries=1), partner, goal, source)
+                    st.session_state.latest = (inputs, dict(partner=partner, goal=goal,
+                                                           reference=ref, mode="AI", **result))
+                except OpenAIError:
+                    st.error("The API request failed. Check model access, quota and connection.")
+                except (TypeError, ValueError):
+                    st.error("The response could not be validated. Try a shorter excerpt.")
+        previous, saved = st.session_state.get("latest", (None, None))
+        if inputs == previous:
+            report = saved
 
-Your job is to evaluate whether a prospective software integration has enough
-technical context to begin planning.
+if report:
+    rows = report["findings"]
+    states = ["Confirmed","Partial","Unknown"]
+    palette = ["#62dec3","#ffcb70","#c8bafd"]
+    counts = [sum(r["status"] == s for r in rows.values()) for s in states]
+    bar = "".join(f'<i style="background:{color}"></i>' * n for n,color in zip(counts,palette))
+    legend = "".join(f'<span><b style="color:{color}">{n}</b>{s}</span>' for n,color,s in zip(counts,palette,states))
+    mode = "Curated example · No API call" if choice in SAMPLES else "AI review · Verify with a human"
+    st.html(f"""<section class="summary"><div>
+<div class="eyebrow">{escape(partner)} &nbsp; / &nbsp; {mode}</div>
+<div class="stage">{report['stage']}</div><div class="detail">{escape(goal)}</div></div>
+<div><div class="eyebrow">Evidence coverage · 7 checks</div>
+<div class="scale">{bar}</div><div class="stats">{legend}</div></div></section>""")
+    if report["blockers"]:
+        st.warning("Resolve these first — " + ", ".join(report["blockers"]))
+    gaps = [k for k in dict.fromkeys(report["blockers"] + list(rows)) if rows[k]["action"]]
+    steps, evidence, notes = st.tabs([f"Next steps ({len(gaps)})", "All evidence", "Source notes"])
 
-IMPORTANT RULES:
-- Use ONLY the source material provided below.
-- Do not rely on outside knowledge.
-- Never invent technical details.
-- If the source material does not establish something, mark it as Unknown.
-- Distinguish clearly between Confirmed, Partial, and Unknown information.
-- Identify decisions or actions that still require a human.
-- Do not claim that you visited or read the documentation URL.
-- The documentation URL is provided only as a source reference.
+    def table(keys, field):
+        html = []
+        for area in keys:
+            status = rows[area]["status"]
+            value = escape(rows[area][field] or "No verified excerpt.")
+            html.append(f'<div class="finding"><strong>{area}</strong><span class="flag {status}">{status}</span><div>{value}</div></div>')
+        st.html('<div class="findings">' + "".join(html) + '</div>')
 
-INTEGRATION PARTNER:
-{partner}
-
-BUSINESS USE CASE:
-{business_use_case}
-
-DOCUMENTATION REFERENCE:
-{documentation}
-
-SOURCE MATERIAL:
-{source_material}
-
-Analyze these areas:
-1. API and documentation
-2. Authentication
-3. Permissions and scopes
-4. Developer and test access
-5. Events and webhooks
-6. Relevant data and resources
-7. Technical constraints
-8. Missing information
-9. Human actions required
-
-Choose exactly one readiness assessment:
-- READY FOR IMPLEMENTATION PLANNING
-- READY FOR TECHNICAL PLANNING
-- NOT READY
-
-Follow the JSON structure exactly.
-Do not rename keys or create alternative keys.
-For data_resources, always use "resource" and "details".
-For technical_constraints, always use "constraint" and "status".
-For missing_information, always use "topic" and "status".
-For human_actions, always use "action".
-Do not return dictionaries as text strings.
-
-Return ONLY valid JSON using this exact structure:
-
-{{
-    "readiness": "",
-    "readiness_summary": "",
-    "api_documentation": {{
-        "status": "",
-        "confidence": "",
-        "details": "",
-        "evidence": ""
-    }},
-    "authentication": {{
-        "status": "",
-        "confidence": "",
-        "details": "",
-        "evidence": ""
-    }},
-    "permissions_scopes": {{
-        "status": "",
-        "confidence": "",
-        "details": "",
-        "evidence": ""
-    }},
-    "developer_test_access": {{
-        "status": "",
-        "confidence": "",
-        "details": "",
-        "evidence": ""
-    }},
-    "events_webhooks": {{
-        "status": "",
-        "confidence": "",
-        "details": "",
-        "evidence": ""
-    }},
-    "data_resources": [
-    {{
-        "resource": "",
-        "details": ""
-    }}
-],
-"technical_constraints": [
-    {{
-        "constraint": "",
-        "status": ""
-    }}
-],
-"missing_information": [
-    {{
-        "topic": "",
-        "status": "Unknown"
-    }}
-],
-"human_actions": [
-    {{
-        "action": ""
-    }}
-]
-}}
-"""
-
-                response = client.responses.create(
-                    model="gpt-5.4-mini",
-                    input=prompt
-                )
-
-                result = json.loads(response.output_text)
-
-                st.success("Analysis complete.")
-                st.divider()
-                st.subheader(f"{partner} Integration Readiness")
-
-                # Calculate summary metrics
-                analysis_sections = [
-                    result["api_documentation"],
-                    result["authentication"],
-                    result["permissions_scopes"],
-                    result["developer_test_access"],
-                    result["events_webhooks"],
-                ]
-
-                confirmed_count = sum(
-                    1 for section in analysis_sections
-                    if section.get("status") == "Confirmed"
-                )
-
-                human_actions = result.get("human_actions", [])
-                readiness = result.get("readiness", "Unknown")
-
-                if readiness == "READY FOR IMPLEMENTATION PLANNING":
-                    readiness_short = "Implementation"
-                elif readiness == "READY FOR TECHNICAL PLANNING":
-                    readiness_short = "Planning"
-                else:
-                    readiness_short = "Not Ready"
-
-                col1, col2, col3 = st.columns(3)
-
-                with col1:
-                    st.metric("Readiness", readiness_short)
-
-                with col2:
-                    st.metric("Confirmed Areas", confirmed_count)
-
-                with col3:
-                    st.metric(
-                        "Human Review",
-                        "Required" if human_actions else "Not Required"
-                    )
-
-                st.divider()
-
-                # Helper for displaying each analysis section
-                def display_section(title, section):
-                    st.subheader(title)
-
-                    status = section.get("status", "Unknown")
-                    confidence = section.get("confidence", "Unknown")
-                    label = f"{status} · {confidence} confidence"
-
-                    if status == "Confirmed":
-                        st.success(label)
-                    elif status == "Partial":
-                        st.warning(label)
-                    else:
-                        st.info(label)
-
-                    st.write(section.get("details", "No details available."))
-
-                    evidence = section.get("evidence", "")
-                    if evidence:
-                        st.caption(f"Evidence: {evidence}")
-
-                display_section(
-                    "API & Documentation",
-                    result["api_documentation"]
-                )
-
-                display_section(
-                    "Authentication",
-                    result["authentication"]
-                )
-
-                display_section(
-                    "Permissions & Scopes",
-                    result["permissions_scopes"]
-                )
-
-                display_section(
-                    "Developer & Test Access",
-                    result["developer_test_access"]
-                )
-
-                display_section(
-                    "Events & Webhooks",
-                    result["events_webhooks"]
-                )
-
-                st.subheader("Relevant Data & Resources")
-
-                for item in result.get("data_resources", []):
-                    if isinstance(item, dict):
-                        resource = item.get("resource") or item.get("name") or item.get("item") or "Unknown"
-                        details = item.get("details", "")
-                        st.write(f"• **{resource}** — {details}")
-                    else:
-                        st.write(f"• {item}")
-
-                st.subheader("Technical Constraints")
-
-                for item in result.get("technical_constraints", []):
-                    if isinstance(item, dict):
-                        text = item.get("constraint") or item.get("name") or item.get("item") or item.get("details") or "Unknown constraint"
-                        status = item.get("status", "")
-                        st.write(f"• {text} {f'({status})' if status else ''}")
-                    else:
-                        st.write(f"• {item}")
-
-                st.subheader("Missing Information")
-
-                missing_information = result.get("missing_information", [])
-
-                if missing_information:
-                    for item in missing_information:
-                        if isinstance(item, dict):
-                            text = item.get("topic") or item.get("item") or item.get("details") or "Unknown information"
-                            status = item.get("status", "Unknown")
-                            st.write(f"• **{status}:** {text}")
-                        else:
-                            st.write(f"• {item}")
-                else:
-                    st.success("No major missing information identified.")
-
-                st.subheader("Human Actions Required")
-
-                if human_actions:
-                    for item in human_actions:
-                        if isinstance(item, dict):
-                            action = item.get("action", str(item))
-                            st.info(f"👤 {action}")
-                        else:
-                            st.info(f"👤 {item}")
-                else:
-                    st.success("No human actions currently identified.")
-
-                st.divider()
-                st.subheader("Readiness Assessment")
-
-                if readiness == "READY FOR IMPLEMENTATION PLANNING":
-                    st.success("🟢 READY FOR IMPLEMENTATION PLANNING")
-                elif readiness == "READY FOR TECHNICAL PLANNING":
-                    st.warning("🟡 READY FOR TECHNICAL PLANNING")
-                else:
-                    st.error("🔴 NOT READY")
-
-                st.write(
-                    result.get(
-                        "readiness_summary",
-                        "No readiness summary available."
-                    )
-                )
-    
-
-            except Exception as e:
-                st.error("Analysis failed. Please check the API connection and try again.")
+    with steps:
+        if gaps:
+            table(gaps, "action")
+        else:
+            st.success("All checks have evidence. Validate the plan with the integration owner.")
+    with evidence:
+        table(rows, "evidence")
+    with notes:
+        st.text(source)
+        if report.get("reference"):
+            st.text(report["reference"])
+    a,b,c = st.columns(3)
+    if a.button("Add to comparison", disabled=report in history, type="primary"):
+        history.append(report)
+        st.rerun()
+    b.download_button("Download JSON", json.dumps(report, indent=2), "readiness.json", "application/json")
+    brief = [partner, goal, report["stage"], ""] + [f'{k} — {rows[k]["action"]}' for k in gaps]
+    c.download_button("Save follow-up notes", "\n".join(brief), "follow-up.txt", "text/plain")
+else:
+    with st.expander("What the review checks"):
+        for area, question in AREAS.items():
+            st.markdown(f"**{area}** · {question}")
+if history:
+    st.divider()
+    st.subheader("Compare reviews")
+    st.caption("Saved in this session only. Compare similar goals for a fair assessment.")
+    st.dataframe([{"Partner": r["partner"], "Goal": r["goal"], "Mode": r["mode"],
+                   "Stage": r["stage"], **{k:v["status"] for k,v in r["findings"].items()}}
+                  for r in history], hide_index=True)
+    if st.button("Clear comparison"):
+        history.clear()
+        st.rerun()
+with st.expander("How is readiness decided?"):
+    st.write("Missing API, authentication or data evidence keeps a review in discovery. "
+             "With at least partial evidence for all three, technical planning can begin. "
+             "Implementation planning requires seven confirmed checks. "
+             "A quote must occur in the source. A match alone cannot establish that the interpretation is correct.")
