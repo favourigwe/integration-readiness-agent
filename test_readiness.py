@@ -48,9 +48,22 @@ class ReviewTests(unittest.TestCase):
         self.assertFalse(app.dataframe)
         self.assertFalse(app.exception)
 
-    @patch.dict("os.environ", OPENAI_API_KEY="mock")
     @patch("openai.OpenAI")
-    def test_custom(self, client):
+    def test_public_demo(self, client):
+        for flag, address in [("0", None), ("0", "127.0.0.1"), ("1", "0.0.0.0")]:
+            with self.subTest(flag=flag, address=address), patch.dict(
+                "os.environ", OPENAI_API_KEY="mock", ENABLE_LOCAL_REVIEWS=flag
+            ), patch("streamlit.get_option", return_value=address):
+                app = AppTest.from_file("app.py").run()
+                self.assertFalse(app.exception)
+                self.assertEqual(app.radio[0].options, ["Commerce", "Logistics", "Scheduling"])
+                self.assertFalse(app.text_area)
+        client.assert_not_called()
+
+    @patch.dict("os.environ", OPENAI_API_KEY="mock", ENABLE_LOCAL_REVIEWS="1")
+    @patch("streamlit.get_option", return_value="127.0.0.1")
+    @patch("openai.OpenAI")
+    def test_custom(self, client, config):
         app = AppTest.from_file("app.py").run()
         app.radio[0].set_value("Custom review").run()
         app.button[0].click().run()
