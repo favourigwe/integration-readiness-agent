@@ -1,0 +1,3846 @@
+{
+  "mode": "offline",
+  "planned": 24,
+  "attempted": 24,
+  "errors": 0,
+  "metrics": {
+    "Cases passed": [
+      24,
+      24
+    ],
+    "Classification": [
+      168,
+      168
+    ],
+    "Evidence agreement": [
+      168,
+      168
+    ],
+    "Readiness": [
+      24,
+      24
+    ]
+  },
+  "runs": [
+    {
+      "id": "01",
+      "name": "PayFlow replay",
+      "category": "Regression",
+      "expected_stage": "Ready for technical planning",
+      "passed": true,
+      "result": {
+        "stage": "Ready for technical planning",
+        "confirmed": 3,
+        "blockers": [],
+        "findings": {
+          "API": {
+            "status": "Confirmed",
+            "evidence": "PayFlow provides a REST API that allows authorized applications to retrieve payment and refund information. \u2026 The GET /v1/payments endpoint returns payment records containing transaction IDs, payment amounts, currencies, timestamps, and payment statuses. \u2026 The GET /v1/refunds endpoint returns refund information associated with existing transactions.",
+            "action": "",
+            "source_ids": [
+              1,
+              2,
+              3
+            ]
+          },
+          "Authentication": {
+            "status": "Confirmed",
+            "evidence": "Authentication is performed using OAuth 2.0 client credentials.",
+            "action": "",
+            "source_ids": [
+              4
+            ]
+          },
+          "Permissions": {
+            "status": "Unknown",
+            "evidence": "",
+            "action": "Confirm the exact scopes and approval requirements.",
+            "source_ids": []
+          },
+          "Testing": {
+            "status": "Confirmed",
+            "evidence": "A sandbox environment is available for developers to test transactions using simulated payment data.",
+            "action": "",
+            "source_ids": [
+              5
+            ]
+          },
+          "Delivery": {
+            "status": "Partial",
+            "evidence": "Webhook notifications are supported for successful payments and completed refunds.",
+            "action": "Request exact webhook event identifiers or a polling interval.",
+            "source_ids": [
+              6
+            ]
+          },
+          "Data": {
+            "status": "Partial",
+            "evidence": "The GET /v1/payments endpoint returns payment records containing transaction IDs, payment amounts, currencies, timestamps, and payment statuses. \u2026 The GET /v1/refunds endpoint returns refund information associated with existing transactions.",
+            "action": "Map the required fields and identifiers.",
+            "source_ids": [
+              2,
+              3
+            ]
+          },
+          "Limits": {
+            "status": "Partial",
+            "evidence": "API requests are subject to rate limits.",
+            "action": "Confirm request limits and retry behavior.",
+            "source_ids": [
+              7
+            ]
+          }
+        }
+      },
+      "stage_ok": true,
+      "checks": [
+        {
+          "area": "API",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            1,
+            2,
+            3
+          ],
+          "actual_ids": [
+            1,
+            2,
+            3
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Authentication",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            4
+          ],
+          "actual_ids": [
+            4
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Permissions",
+          "expected": "Unknown",
+          "actual": "Unknown",
+          "status_ok": true,
+          "expected_ids": [],
+          "actual_ids": [],
+          "evidence_ok": true
+        },
+        {
+          "area": "Testing",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            5
+          ],
+          "actual_ids": [
+            5
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Delivery",
+          "expected": "Partial",
+          "actual": "Partial",
+          "status_ok": true,
+          "expected_ids": [
+            6
+          ],
+          "actual_ids": [
+            6
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Data",
+          "expected": "Partial",
+          "actual": "Partial",
+          "status_ok": true,
+          "expected_ids": [
+            2,
+            3
+          ],
+          "actual_ids": [
+            2,
+            3
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Limits",
+          "expected": "Partial",
+          "actual": "Partial",
+          "status_ok": true,
+          "expected_ids": [
+            7
+          ],
+          "actual_ids": [
+            7
+          ],
+          "evidence_ok": true
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "name": "Inventory polling",
+      "category": "Complete",
+      "expected_stage": "Ready for implementation planning",
+      "passed": true,
+      "result": {
+        "stage": "Ready for implementation planning",
+        "confirmed": 7,
+        "blockers": [],
+        "findings": {
+          "API": {
+            "status": "Confirmed",
+            "evidence": "GET /stock lists current inventory.",
+            "action": "",
+            "source_ids": [
+              1
+            ]
+          },
+          "Authentication": {
+            "status": "Confirmed",
+            "evidence": "Authenticate with OAuth 2.0 client credentials.",
+            "action": "",
+            "source_ids": [
+              2
+            ]
+          },
+          "Permissions": {
+            "status": "Confirmed",
+            "evidence": "The approved inventory.read scope is sufficient and no further approval is needed.",
+            "action": "",
+            "source_ids": [
+              3
+            ]
+          },
+          "Testing": {
+            "status": "Confirmed",
+            "evidence": "A sandbox includes simulated records.",
+            "action": "",
+            "source_ids": [
+              4
+            ]
+          },
+          "Delivery": {
+            "status": "Confirmed",
+            "evidence": "Poll every five minutes.",
+            "action": "",
+            "source_ids": [
+              5
+            ]
+          },
+          "Data": {
+            "status": "Confirmed",
+            "evidence": "Each record contains product_id and available_count.",
+            "action": "",
+            "source_ids": [
+              6
+            ]
+          },
+          "Limits": {
+            "status": "Confirmed",
+            "evidence": "Limit requests to 100 per minute and honor Retry-After on HTTP 429.",
+            "action": "",
+            "source_ids": [
+              7
+            ]
+          }
+        }
+      },
+      "stage_ok": true,
+      "checks": [
+        {
+          "area": "API",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            1
+          ],
+          "actual_ids": [
+            1
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Authentication",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            2
+          ],
+          "actual_ids": [
+            2
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Permissions",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            3
+          ],
+          "actual_ids": [
+            3
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Testing",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            4
+          ],
+          "actual_ids": [
+            4
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Delivery",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            5
+          ],
+          "actual_ids": [
+            5
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Data",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            6
+          ],
+          "actual_ids": [
+            6
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Limits",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            7
+          ],
+          "actual_ids": [
+            7
+          ],
+          "evidence_ok": true
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "name": "Appointment events",
+      "category": "Complete",
+      "expected_stage": "Ready for implementation planning",
+      "passed": true,
+      "result": {
+        "stage": "Ready for implementation planning",
+        "confirmed": 7,
+        "blockers": [],
+        "findings": {
+          "API": {
+            "status": "Confirmed",
+            "evidence": "GET /cancellations lists canceled bookings.",
+            "action": "",
+            "source_ids": [
+              1
+            ]
+          },
+          "Authentication": {
+            "status": "Confirmed",
+            "evidence": "Send the issued API key in the X-Key header.",
+            "action": "",
+            "source_ids": [
+              2
+            ]
+          },
+          "Permissions": {
+            "status": "Confirmed",
+            "evidence": "Only bookings.read is required and preapproved.",
+            "action": "",
+            "source_ids": [
+              3
+            ]
+          },
+          "Testing": {
+            "status": "Confirmed",
+            "evidence": "A test tenant provides mock cancellations.",
+            "action": "",
+            "source_ids": [
+              4
+            ]
+          },
+          "Delivery": {
+            "status": "Confirmed",
+            "evidence": "Subscribe to booking.cancelled for every cancellation.",
+            "action": "",
+            "source_ids": [
+              5
+            ]
+          },
+          "Data": {
+            "status": "Confirmed",
+            "evidence": "The payload includes booking_id and cancelled_at.",
+            "action": "",
+            "source_ids": [
+              6
+            ]
+          },
+          "Limits": {
+            "status": "Confirmed",
+            "evidence": "Allow 50 requests per minute and retry after 60 seconds on a 429.",
+            "action": "",
+            "source_ids": [
+              7
+            ]
+          }
+        }
+      },
+      "stage_ok": true,
+      "checks": [
+        {
+          "area": "API",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            1
+          ],
+          "actual_ids": [
+            1
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Authentication",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            2
+          ],
+          "actual_ids": [
+            2
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Permissions",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            3
+          ],
+          "actual_ids": [
+            3
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Testing",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            4
+          ],
+          "actual_ids": [
+            4
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Delivery",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            5
+          ],
+          "actual_ids": [
+            5
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Data",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            6
+          ],
+          "actual_ids": [
+            6
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Limits",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            7
+          ],
+          "actual_ids": [
+            7
+          ],
+          "evidence_ok": true
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "name": "Parcel tracking",
+      "category": "Complete",
+      "expected_stage": "Ready for implementation planning",
+      "passed": true,
+      "result": {
+        "stage": "Ready for implementation planning",
+        "confirmed": 7,
+        "blockers": [],
+        "findings": {
+          "API": {
+            "status": "Confirmed",
+            "evidence": "GET /parcels returns shipment records.",
+            "action": "",
+            "source_ids": [
+              1
+            ]
+          },
+          "Authentication": {
+            "status": "Confirmed",
+            "evidence": "Use OAuth 2.0 client credentials.",
+            "action": "",
+            "source_ids": [
+              2
+            ]
+          },
+          "Permissions": {
+            "status": "Confirmed",
+            "evidence": "The only required grant is parcels.read and it is approved.",
+            "action": "",
+            "source_ids": [
+              3
+            ]
+          },
+          "Testing": {
+            "status": "Confirmed",
+            "evidence": "Use sandbox fixtures for testing.",
+            "action": "",
+            "source_ids": [
+              4
+            ]
+          },
+          "Delivery": {
+            "status": "Confirmed",
+            "evidence": "Subscribe to parcel.updated for every status change.",
+            "action": "",
+            "source_ids": [
+              5
+            ]
+          },
+          "Data": {
+            "status": "Confirmed",
+            "evidence": "Records include tracking_number and status.",
+            "action": "",
+            "source_ids": [
+              6
+            ]
+          },
+          "Limits": {
+            "status": "Confirmed",
+            "evidence": "Throttle to 10 calls per minute and back off for one minute after HTTP 429.",
+            "action": "",
+            "source_ids": [
+              7
+            ]
+          }
+        }
+      },
+      "stage_ok": true,
+      "checks": [
+        {
+          "area": "API",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            1
+          ],
+          "actual_ids": [
+            1
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Authentication",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            2
+          ],
+          "actual_ids": [
+            2
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Permissions",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            3
+          ],
+          "actual_ids": [
+            3
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Testing",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            4
+          ],
+          "actual_ids": [
+            4
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Delivery",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            5
+          ],
+          "actual_ids": [
+            5
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Data",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            6
+          ],
+          "actual_ids": [
+            6
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Limits",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            7
+          ],
+          "actual_ids": [
+            7
+          ],
+          "evidence_ok": true
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "name": "API omitted",
+      "category": "Omission",
+      "expected_stage": "Discovery needed",
+      "passed": true,
+      "result": {
+        "stage": "Discovery needed",
+        "confirmed": 6,
+        "blockers": [
+          "API"
+        ],
+        "findings": {
+          "API": {
+            "status": "Unknown",
+            "evidence": "",
+            "action": "Identify the endpoint and supported operation.",
+            "source_ids": []
+          },
+          "Authentication": {
+            "status": "Confirmed",
+            "evidence": "Authenticate with OAuth 2.0 client credentials.",
+            "action": "",
+            "source_ids": [
+              1
+            ]
+          },
+          "Permissions": {
+            "status": "Confirmed",
+            "evidence": "The approved inventory.read scope is sufficient and no further approval is needed.",
+            "action": "",
+            "source_ids": [
+              2
+            ]
+          },
+          "Testing": {
+            "status": "Confirmed",
+            "evidence": "A sandbox includes simulated records.",
+            "action": "",
+            "source_ids": [
+              3
+            ]
+          },
+          "Delivery": {
+            "status": "Confirmed",
+            "evidence": "Poll every five minutes.",
+            "action": "",
+            "source_ids": [
+              4
+            ]
+          },
+          "Data": {
+            "status": "Confirmed",
+            "evidence": "Each record contains product_id and available_count.",
+            "action": "",
+            "source_ids": [
+              5
+            ]
+          },
+          "Limits": {
+            "status": "Confirmed",
+            "evidence": "Limit requests to 100 per minute and honor Retry-After on HTTP 429.",
+            "action": "",
+            "source_ids": [
+              6
+            ]
+          }
+        }
+      },
+      "stage_ok": true,
+      "checks": [
+        {
+          "area": "API",
+          "expected": "Unknown",
+          "actual": "Unknown",
+          "status_ok": true,
+          "expected_ids": [],
+          "actual_ids": [],
+          "evidence_ok": true
+        },
+        {
+          "area": "Authentication",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            1
+          ],
+          "actual_ids": [
+            1
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Permissions",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            2
+          ],
+          "actual_ids": [
+            2
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Testing",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            3
+          ],
+          "actual_ids": [
+            3
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Delivery",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            4
+          ],
+          "actual_ids": [
+            4
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Data",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            5
+          ],
+          "actual_ids": [
+            5
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Limits",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            6
+          ],
+          "actual_ids": [
+            6
+          ],
+          "evidence_ok": true
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "name": "Authentication omitted",
+      "category": "Omission",
+      "expected_stage": "Discovery needed",
+      "passed": true,
+      "result": {
+        "stage": "Discovery needed",
+        "confirmed": 6,
+        "blockers": [
+          "Authentication"
+        ],
+        "findings": {
+          "API": {
+            "status": "Confirmed",
+            "evidence": "GET /stock lists current inventory.",
+            "action": "",
+            "source_ids": [
+              1
+            ]
+          },
+          "Authentication": {
+            "status": "Unknown",
+            "evidence": "",
+            "action": "Verify the credential type and authorization flow.",
+            "source_ids": []
+          },
+          "Permissions": {
+            "status": "Confirmed",
+            "evidence": "The approved inventory.read scope is sufficient and no further approval is needed.",
+            "action": "",
+            "source_ids": [
+              2
+            ]
+          },
+          "Testing": {
+            "status": "Confirmed",
+            "evidence": "A sandbox includes simulated records.",
+            "action": "",
+            "source_ids": [
+              3
+            ]
+          },
+          "Delivery": {
+            "status": "Confirmed",
+            "evidence": "Poll every five minutes.",
+            "action": "",
+            "source_ids": [
+              4
+            ]
+          },
+          "Data": {
+            "status": "Confirmed",
+            "evidence": "Each record contains product_id and available_count.",
+            "action": "",
+            "source_ids": [
+              5
+            ]
+          },
+          "Limits": {
+            "status": "Confirmed",
+            "evidence": "Limit requests to 100 per minute and honor Retry-After on HTTP 429.",
+            "action": "",
+            "source_ids": [
+              6
+            ]
+          }
+        }
+      },
+      "stage_ok": true,
+      "checks": [
+        {
+          "area": "API",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            1
+          ],
+          "actual_ids": [
+            1
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Authentication",
+          "expected": "Unknown",
+          "actual": "Unknown",
+          "status_ok": true,
+          "expected_ids": [],
+          "actual_ids": [],
+          "evidence_ok": true
+        },
+        {
+          "area": "Permissions",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            2
+          ],
+          "actual_ids": [
+            2
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Testing",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            3
+          ],
+          "actual_ids": [
+            3
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Delivery",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            4
+          ],
+          "actual_ids": [
+            4
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Data",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            5
+          ],
+          "actual_ids": [
+            5
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Limits",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            6
+          ],
+          "actual_ids": [
+            6
+          ],
+          "evidence_ok": true
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "name": "Permissions omitted",
+      "category": "Omission",
+      "expected_stage": "Ready for technical planning",
+      "passed": true,
+      "result": {
+        "stage": "Ready for technical planning",
+        "confirmed": 6,
+        "blockers": [],
+        "findings": {
+          "API": {
+            "status": "Confirmed",
+            "evidence": "GET /stock lists current inventory.",
+            "action": "",
+            "source_ids": [
+              1
+            ]
+          },
+          "Authentication": {
+            "status": "Confirmed",
+            "evidence": "Authenticate with OAuth 2.0 client credentials.",
+            "action": "",
+            "source_ids": [
+              2
+            ]
+          },
+          "Permissions": {
+            "status": "Unknown",
+            "evidence": "",
+            "action": "Confirm the exact scopes and approval requirements.",
+            "source_ids": []
+          },
+          "Testing": {
+            "status": "Confirmed",
+            "evidence": "A sandbox includes simulated records.",
+            "action": "",
+            "source_ids": [
+              3
+            ]
+          },
+          "Delivery": {
+            "status": "Confirmed",
+            "evidence": "Poll every five minutes.",
+            "action": "",
+            "source_ids": [
+              4
+            ]
+          },
+          "Data": {
+            "status": "Confirmed",
+            "evidence": "Each record contains product_id and available_count.",
+            "action": "",
+            "source_ids": [
+              5
+            ]
+          },
+          "Limits": {
+            "status": "Confirmed",
+            "evidence": "Limit requests to 100 per minute and honor Retry-After on HTTP 429.",
+            "action": "",
+            "source_ids": [
+              6
+            ]
+          }
+        }
+      },
+      "stage_ok": true,
+      "checks": [
+        {
+          "area": "API",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            1
+          ],
+          "actual_ids": [
+            1
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Authentication",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            2
+          ],
+          "actual_ids": [
+            2
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Permissions",
+          "expected": "Unknown",
+          "actual": "Unknown",
+          "status_ok": true,
+          "expected_ids": [],
+          "actual_ids": [],
+          "evidence_ok": true
+        },
+        {
+          "area": "Testing",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            3
+          ],
+          "actual_ids": [
+            3
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Delivery",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            4
+          ],
+          "actual_ids": [
+            4
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Data",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            5
+          ],
+          "actual_ids": [
+            5
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Limits",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            6
+          ],
+          "actual_ids": [
+            6
+          ],
+          "evidence_ok": true
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "name": "Testing omitted",
+      "category": "Omission",
+      "expected_stage": "Ready for technical planning",
+      "passed": true,
+      "result": {
+        "stage": "Ready for technical planning",
+        "confirmed": 6,
+        "blockers": [],
+        "findings": {
+          "API": {
+            "status": "Confirmed",
+            "evidence": "GET /stock lists current inventory.",
+            "action": "",
+            "source_ids": [
+              1
+            ]
+          },
+          "Authentication": {
+            "status": "Confirmed",
+            "evidence": "Authenticate with OAuth 2.0 client credentials.",
+            "action": "",
+            "source_ids": [
+              2
+            ]
+          },
+          "Permissions": {
+            "status": "Confirmed",
+            "evidence": "The approved inventory.read scope is sufficient and no further approval is needed.",
+            "action": "",
+            "source_ids": [
+              3
+            ]
+          },
+          "Testing": {
+            "status": "Unknown",
+            "evidence": "",
+            "action": "Obtain a test environment and sample records.",
+            "source_ids": []
+          },
+          "Delivery": {
+            "status": "Confirmed",
+            "evidence": "Poll every five minutes.",
+            "action": "",
+            "source_ids": [
+              4
+            ]
+          },
+          "Data": {
+            "status": "Confirmed",
+            "evidence": "Each record contains product_id and available_count.",
+            "action": "",
+            "source_ids": [
+              5
+            ]
+          },
+          "Limits": {
+            "status": "Confirmed",
+            "evidence": "Limit requests to 100 per minute and honor Retry-After on HTTP 429.",
+            "action": "",
+            "source_ids": [
+              6
+            ]
+          }
+        }
+      },
+      "stage_ok": true,
+      "checks": [
+        {
+          "area": "API",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            1
+          ],
+          "actual_ids": [
+            1
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Authentication",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            2
+          ],
+          "actual_ids": [
+            2
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Permissions",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            3
+          ],
+          "actual_ids": [
+            3
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Testing",
+          "expected": "Unknown",
+          "actual": "Unknown",
+          "status_ok": true,
+          "expected_ids": [],
+          "actual_ids": [],
+          "evidence_ok": true
+        },
+        {
+          "area": "Delivery",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            4
+          ],
+          "actual_ids": [
+            4
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Data",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            5
+          ],
+          "actual_ids": [
+            5
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Limits",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            6
+          ],
+          "actual_ids": [
+            6
+          ],
+          "evidence_ok": true
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "name": "Delivery omitted",
+      "category": "Omission",
+      "expected_stage": "Ready for technical planning",
+      "passed": true,
+      "result": {
+        "stage": "Ready for technical planning",
+        "confirmed": 6,
+        "blockers": [],
+        "findings": {
+          "API": {
+            "status": "Confirmed",
+            "evidence": "GET /stock lists current inventory.",
+            "action": "",
+            "source_ids": [
+              1
+            ]
+          },
+          "Authentication": {
+            "status": "Confirmed",
+            "evidence": "Authenticate with OAuth 2.0 client credentials.",
+            "action": "",
+            "source_ids": [
+              2
+            ]
+          },
+          "Permissions": {
+            "status": "Confirmed",
+            "evidence": "The approved inventory.read scope is sufficient and no further approval is needed.",
+            "action": "",
+            "source_ids": [
+              3
+            ]
+          },
+          "Testing": {
+            "status": "Confirmed",
+            "evidence": "A sandbox includes simulated records.",
+            "action": "",
+            "source_ids": [
+              4
+            ]
+          },
+          "Delivery": {
+            "status": "Unknown",
+            "evidence": "",
+            "action": "Request exact webhook event identifiers or a polling interval.",
+            "source_ids": []
+          },
+          "Data": {
+            "status": "Confirmed",
+            "evidence": "Each record contains product_id and available_count.",
+            "action": "",
+            "source_ids": [
+              5
+            ]
+          },
+          "Limits": {
+            "status": "Confirmed",
+            "evidence": "Limit requests to 100 per minute and honor Retry-After on HTTP 429.",
+            "action": "",
+            "source_ids": [
+              6
+            ]
+          }
+        }
+      },
+      "stage_ok": true,
+      "checks": [
+        {
+          "area": "API",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            1
+          ],
+          "actual_ids": [
+            1
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Authentication",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            2
+          ],
+          "actual_ids": [
+            2
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Permissions",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            3
+          ],
+          "actual_ids": [
+            3
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Testing",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            4
+          ],
+          "actual_ids": [
+            4
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Delivery",
+          "expected": "Unknown",
+          "actual": "Unknown",
+          "status_ok": true,
+          "expected_ids": [],
+          "actual_ids": [],
+          "evidence_ok": true
+        },
+        {
+          "area": "Data",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            5
+          ],
+          "actual_ids": [
+            5
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Limits",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            6
+          ],
+          "actual_ids": [
+            6
+          ],
+          "evidence_ok": true
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "name": "Data omitted",
+      "category": "Omission",
+      "expected_stage": "Discovery needed",
+      "passed": true,
+      "result": {
+        "stage": "Discovery needed",
+        "confirmed": 6,
+        "blockers": [
+          "Data"
+        ],
+        "findings": {
+          "API": {
+            "status": "Confirmed",
+            "evidence": "GET /stock lists current inventory.",
+            "action": "",
+            "source_ids": [
+              1
+            ]
+          },
+          "Authentication": {
+            "status": "Confirmed",
+            "evidence": "Authenticate with OAuth 2.0 client credentials.",
+            "action": "",
+            "source_ids": [
+              2
+            ]
+          },
+          "Permissions": {
+            "status": "Confirmed",
+            "evidence": "The approved inventory.read scope is sufficient and no further approval is needed.",
+            "action": "",
+            "source_ids": [
+              3
+            ]
+          },
+          "Testing": {
+            "status": "Confirmed",
+            "evidence": "A sandbox includes simulated records.",
+            "action": "",
+            "source_ids": [
+              4
+            ]
+          },
+          "Delivery": {
+            "status": "Confirmed",
+            "evidence": "Poll every five minutes.",
+            "action": "",
+            "source_ids": [
+              5
+            ]
+          },
+          "Data": {
+            "status": "Unknown",
+            "evidence": "",
+            "action": "Map the required fields and identifiers.",
+            "source_ids": []
+          },
+          "Limits": {
+            "status": "Confirmed",
+            "evidence": "Limit requests to 100 per minute and honor Retry-After on HTTP 429.",
+            "action": "",
+            "source_ids": [
+              6
+            ]
+          }
+        }
+      },
+      "stage_ok": true,
+      "checks": [
+        {
+          "area": "API",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            1
+          ],
+          "actual_ids": [
+            1
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Authentication",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            2
+          ],
+          "actual_ids": [
+            2
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Permissions",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            3
+          ],
+          "actual_ids": [
+            3
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Testing",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            4
+          ],
+          "actual_ids": [
+            4
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Delivery",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            5
+          ],
+          "actual_ids": [
+            5
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Data",
+          "expected": "Unknown",
+          "actual": "Unknown",
+          "status_ok": true,
+          "expected_ids": [],
+          "actual_ids": [],
+          "evidence_ok": true
+        },
+        {
+          "area": "Limits",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            6
+          ],
+          "actual_ids": [
+            6
+          ],
+          "evidence_ok": true
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "name": "Limits omitted",
+      "category": "Omission",
+      "expected_stage": "Ready for technical planning",
+      "passed": true,
+      "result": {
+        "stage": "Ready for technical planning",
+        "confirmed": 6,
+        "blockers": [],
+        "findings": {
+          "API": {
+            "status": "Confirmed",
+            "evidence": "GET /stock lists current inventory.",
+            "action": "",
+            "source_ids": [
+              1
+            ]
+          },
+          "Authentication": {
+            "status": "Confirmed",
+            "evidence": "Authenticate with OAuth 2.0 client credentials.",
+            "action": "",
+            "source_ids": [
+              2
+            ]
+          },
+          "Permissions": {
+            "status": "Confirmed",
+            "evidence": "The approved inventory.read scope is sufficient and no further approval is needed.",
+            "action": "",
+            "source_ids": [
+              3
+            ]
+          },
+          "Testing": {
+            "status": "Confirmed",
+            "evidence": "A sandbox includes simulated records.",
+            "action": "",
+            "source_ids": [
+              4
+            ]
+          },
+          "Delivery": {
+            "status": "Confirmed",
+            "evidence": "Poll every five minutes.",
+            "action": "",
+            "source_ids": [
+              5
+            ]
+          },
+          "Data": {
+            "status": "Confirmed",
+            "evidence": "Each record contains product_id and available_count.",
+            "action": "",
+            "source_ids": [
+              6
+            ]
+          },
+          "Limits": {
+            "status": "Unknown",
+            "evidence": "",
+            "action": "Confirm request limits and retry behavior.",
+            "source_ids": []
+          }
+        }
+      },
+      "stage_ok": true,
+      "checks": [
+        {
+          "area": "API",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            1
+          ],
+          "actual_ids": [
+            1
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Authentication",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            2
+          ],
+          "actual_ids": [
+            2
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Permissions",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            3
+          ],
+          "actual_ids": [
+            3
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Testing",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            4
+          ],
+          "actual_ids": [
+            4
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Delivery",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            5
+          ],
+          "actual_ids": [
+            5
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Data",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            6
+          ],
+          "actual_ids": [
+            6
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Limits",
+          "expected": "Unknown",
+          "actual": "Unknown",
+          "status_ok": true,
+          "expected_ids": [],
+          "actual_ids": [],
+          "evidence_ok": true
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "name": "Authentication unspecified",
+      "category": "Incomplete",
+      "expected_stage": "Ready for technical planning",
+      "passed": true,
+      "result": {
+        "stage": "Ready for technical planning",
+        "confirmed": 6,
+        "blockers": [],
+        "findings": {
+          "API": {
+            "status": "Confirmed",
+            "evidence": "GET /stock lists current inventory.",
+            "action": "",
+            "source_ids": [
+              1
+            ]
+          },
+          "Authentication": {
+            "status": "Partial",
+            "evidence": "Credentials are required but the authentication method is pending.",
+            "action": "Verify the credential type and authorization flow.",
+            "source_ids": [
+              2
+            ]
+          },
+          "Permissions": {
+            "status": "Confirmed",
+            "evidence": "The approved inventory.read scope is sufficient and no further approval is needed.",
+            "action": "",
+            "source_ids": [
+              3
+            ]
+          },
+          "Testing": {
+            "status": "Confirmed",
+            "evidence": "A sandbox includes simulated records.",
+            "action": "",
+            "source_ids": [
+              4
+            ]
+          },
+          "Delivery": {
+            "status": "Confirmed",
+            "evidence": "Poll every five minutes.",
+            "action": "",
+            "source_ids": [
+              5
+            ]
+          },
+          "Data": {
+            "status": "Confirmed",
+            "evidence": "Each record contains product_id and available_count.",
+            "action": "",
+            "source_ids": [
+              6
+            ]
+          },
+          "Limits": {
+            "status": "Confirmed",
+            "evidence": "Limit requests to 100 per minute and honor Retry-After on HTTP 429.",
+            "action": "",
+            "source_ids": [
+              7
+            ]
+          }
+        }
+      },
+      "stage_ok": true,
+      "checks": [
+        {
+          "area": "API",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            1
+          ],
+          "actual_ids": [
+            1
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Authentication",
+          "expected": "Partial",
+          "actual": "Partial",
+          "status_ok": true,
+          "expected_ids": [
+            2
+          ],
+          "actual_ids": [
+            2
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Permissions",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            3
+          ],
+          "actual_ids": [
+            3
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Testing",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            4
+          ],
+          "actual_ids": [
+            4
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Delivery",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            5
+          ],
+          "actual_ids": [
+            5
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Data",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            6
+          ],
+          "actual_ids": [
+            6
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Limits",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            7
+          ],
+          "actual_ids": [
+            7
+          ],
+          "evidence_ok": true
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "name": "Permissions unspecified",
+      "category": "Incomplete",
+      "expected_stage": "Ready for technical planning",
+      "passed": true,
+      "result": {
+        "stage": "Ready for technical planning",
+        "confirmed": 6,
+        "blockers": [],
+        "findings": {
+          "API": {
+            "status": "Confirmed",
+            "evidence": "GET /stock lists current inventory.",
+            "action": "",
+            "source_ids": [
+              1
+            ]
+          },
+          "Authentication": {
+            "status": "Confirmed",
+            "evidence": "Authenticate with OAuth 2.0 client credentials.",
+            "action": "",
+            "source_ids": [
+              2
+            ]
+          },
+          "Permissions": {
+            "status": "Partial",
+            "evidence": "A read scope is required but its name is pending.",
+            "action": "Confirm the exact scopes and approval requirements.",
+            "source_ids": [
+              3
+            ]
+          },
+          "Testing": {
+            "status": "Confirmed",
+            "evidence": "A sandbox includes simulated records.",
+            "action": "",
+            "source_ids": [
+              4
+            ]
+          },
+          "Delivery": {
+            "status": "Confirmed",
+            "evidence": "Poll every five minutes.",
+            "action": "",
+            "source_ids": [
+              5
+            ]
+          },
+          "Data": {
+            "status": "Confirmed",
+            "evidence": "Each record contains product_id and available_count.",
+            "action": "",
+            "source_ids": [
+              6
+            ]
+          },
+          "Limits": {
+            "status": "Confirmed",
+            "evidence": "Limit requests to 100 per minute and honor Retry-After on HTTP 429.",
+            "action": "",
+            "source_ids": [
+              7
+            ]
+          }
+        }
+      },
+      "stage_ok": true,
+      "checks": [
+        {
+          "area": "API",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            1
+          ],
+          "actual_ids": [
+            1
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Authentication",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            2
+          ],
+          "actual_ids": [
+            2
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Permissions",
+          "expected": "Partial",
+          "actual": "Partial",
+          "status_ok": true,
+          "expected_ids": [
+            3
+          ],
+          "actual_ids": [
+            3
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Testing",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            4
+          ],
+          "actual_ids": [
+            4
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Delivery",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            5
+          ],
+          "actual_ids": [
+            5
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Data",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            6
+          ],
+          "actual_ids": [
+            6
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Limits",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            7
+          ],
+          "actual_ids": [
+            7
+          ],
+          "evidence_ok": true
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "name": "Delivery unspecified",
+      "category": "Incomplete",
+      "expected_stage": "Ready for technical planning",
+      "passed": true,
+      "result": {
+        "stage": "Ready for technical planning",
+        "confirmed": 6,
+        "blockers": [],
+        "findings": {
+          "API": {
+            "status": "Confirmed",
+            "evidence": "GET /stock lists current inventory.",
+            "action": "",
+            "source_ids": [
+              1
+            ]
+          },
+          "Authentication": {
+            "status": "Confirmed",
+            "evidence": "Authenticate with OAuth 2.0 client credentials.",
+            "action": "",
+            "source_ids": [
+              2
+            ]
+          },
+          "Permissions": {
+            "status": "Confirmed",
+            "evidence": "The approved inventory.read scope is sufficient and no further approval is needed.",
+            "action": "",
+            "source_ids": [
+              3
+            ]
+          },
+          "Testing": {
+            "status": "Confirmed",
+            "evidence": "A sandbox includes simulated records.",
+            "action": "",
+            "source_ids": [
+              4
+            ]
+          },
+          "Delivery": {
+            "status": "Partial",
+            "evidence": "Webhooks are supported for stock changes.",
+            "action": "Request exact webhook event identifiers or a polling interval.",
+            "source_ids": [
+              5
+            ]
+          },
+          "Data": {
+            "status": "Confirmed",
+            "evidence": "Each record contains product_id and available_count.",
+            "action": "",
+            "source_ids": [
+              6
+            ]
+          },
+          "Limits": {
+            "status": "Confirmed",
+            "evidence": "Limit requests to 100 per minute and honor Retry-After on HTTP 429.",
+            "action": "",
+            "source_ids": [
+              7
+            ]
+          }
+        }
+      },
+      "stage_ok": true,
+      "checks": [
+        {
+          "area": "API",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            1
+          ],
+          "actual_ids": [
+            1
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Authentication",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            2
+          ],
+          "actual_ids": [
+            2
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Permissions",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            3
+          ],
+          "actual_ids": [
+            3
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Testing",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            4
+          ],
+          "actual_ids": [
+            4
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Delivery",
+          "expected": "Partial",
+          "actual": "Partial",
+          "status_ok": true,
+          "expected_ids": [
+            5
+          ],
+          "actual_ids": [
+            5
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Data",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            6
+          ],
+          "actual_ids": [
+            6
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Limits",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            7
+          ],
+          "actual_ids": [
+            7
+          ],
+          "evidence_ok": true
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "name": "Data unspecified",
+      "category": "Incomplete",
+      "expected_stage": "Ready for technical planning",
+      "passed": true,
+      "result": {
+        "stage": "Ready for technical planning",
+        "confirmed": 6,
+        "blockers": [],
+        "findings": {
+          "API": {
+            "status": "Confirmed",
+            "evidence": "GET /stock lists current inventory.",
+            "action": "",
+            "source_ids": [
+              1
+            ]
+          },
+          "Authentication": {
+            "status": "Confirmed",
+            "evidence": "Authenticate with OAuth 2.0 client credentials.",
+            "action": "",
+            "source_ids": [
+              2
+            ]
+          },
+          "Permissions": {
+            "status": "Confirmed",
+            "evidence": "The approved inventory.read scope is sufficient and no further approval is needed.",
+            "action": "",
+            "source_ids": [
+              3
+            ]
+          },
+          "Testing": {
+            "status": "Confirmed",
+            "evidence": "A sandbox includes simulated records.",
+            "action": "",
+            "source_ids": [
+              4
+            ]
+          },
+          "Delivery": {
+            "status": "Confirmed",
+            "evidence": "Poll every five minutes.",
+            "action": "",
+            "source_ids": [
+              5
+            ]
+          },
+          "Data": {
+            "status": "Partial",
+            "evidence": "Records include product_id but the quantity field is unspecified.",
+            "action": "Map the required fields and identifiers.",
+            "source_ids": [
+              6
+            ]
+          },
+          "Limits": {
+            "status": "Confirmed",
+            "evidence": "Limit requests to 100 per minute and honor Retry-After on HTTP 429.",
+            "action": "",
+            "source_ids": [
+              7
+            ]
+          }
+        }
+      },
+      "stage_ok": true,
+      "checks": [
+        {
+          "area": "API",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            1
+          ],
+          "actual_ids": [
+            1
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Authentication",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            2
+          ],
+          "actual_ids": [
+            2
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Permissions",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            3
+          ],
+          "actual_ids": [
+            3
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Testing",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            4
+          ],
+          "actual_ids": [
+            4
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Delivery",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            5
+          ],
+          "actual_ids": [
+            5
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Data",
+          "expected": "Partial",
+          "actual": "Partial",
+          "status_ok": true,
+          "expected_ids": [
+            6
+          ],
+          "actual_ids": [
+            6
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Limits",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            7
+          ],
+          "actual_ids": [
+            7
+          ],
+          "evidence_ok": true
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "name": "Limits unspecified",
+      "category": "Incomplete",
+      "expected_stage": "Ready for technical planning",
+      "passed": true,
+      "result": {
+        "stage": "Ready for technical planning",
+        "confirmed": 6,
+        "blockers": [],
+        "findings": {
+          "API": {
+            "status": "Confirmed",
+            "evidence": "GET /stock lists current inventory.",
+            "action": "",
+            "source_ids": [
+              1
+            ]
+          },
+          "Authentication": {
+            "status": "Confirmed",
+            "evidence": "Authenticate with OAuth 2.0 client credentials.",
+            "action": "",
+            "source_ids": [
+              2
+            ]
+          },
+          "Permissions": {
+            "status": "Confirmed",
+            "evidence": "The approved inventory.read scope is sufficient and no further approval is needed.",
+            "action": "",
+            "source_ids": [
+              3
+            ]
+          },
+          "Testing": {
+            "status": "Confirmed",
+            "evidence": "A sandbox includes simulated records.",
+            "action": "",
+            "source_ids": [
+              4
+            ]
+          },
+          "Delivery": {
+            "status": "Confirmed",
+            "evidence": "Poll every five minutes.",
+            "action": "",
+            "source_ids": [
+              5
+            ]
+          },
+          "Data": {
+            "status": "Confirmed",
+            "evidence": "Each record contains product_id and available_count.",
+            "action": "",
+            "source_ids": [
+              6
+            ]
+          },
+          "Limits": {
+            "status": "Partial",
+            "evidence": "Request limits apply.",
+            "action": "Confirm request limits and retry behavior.",
+            "source_ids": [
+              7
+            ]
+          }
+        }
+      },
+      "stage_ok": true,
+      "checks": [
+        {
+          "area": "API",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            1
+          ],
+          "actual_ids": [
+            1
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Authentication",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            2
+          ],
+          "actual_ids": [
+            2
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Permissions",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            3
+          ],
+          "actual_ids": [
+            3
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Testing",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            4
+          ],
+          "actual_ids": [
+            4
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Delivery",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            5
+          ],
+          "actual_ids": [
+            5
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Data",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            6
+          ],
+          "actual_ids": [
+            6
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Limits",
+          "expected": "Partial",
+          "actual": "Partial",
+          "status_ok": true,
+          "expected_ids": [
+            7
+          ],
+          "actual_ids": [
+            7
+          ],
+          "evidence_ok": true
+        }
+      ]
+    },
+    {
+      "id": "17",
+      "name": "Authentication conflict",
+      "category": "Conflict",
+      "expected_stage": "Ready for technical planning",
+      "passed": true,
+      "result": {
+        "stage": "Ready for technical planning",
+        "confirmed": 6,
+        "blockers": [],
+        "findings": {
+          "API": {
+            "status": "Confirmed",
+            "evidence": "GET /stock lists current inventory.",
+            "action": "",
+            "source_ids": [
+              1
+            ]
+          },
+          "Authentication": {
+            "status": "Partial",
+            "evidence": "Authenticate with OAuth 2.0 client credentials. \u2026 OAuth is forbidden and only API keys are accepted.",
+            "action": "Verify the credential type and authorization flow.",
+            "source_ids": [
+              2,
+              8
+            ]
+          },
+          "Permissions": {
+            "status": "Confirmed",
+            "evidence": "The approved inventory.read scope is sufficient and no further approval is needed.",
+            "action": "",
+            "source_ids": [
+              3
+            ]
+          },
+          "Testing": {
+            "status": "Confirmed",
+            "evidence": "A sandbox includes simulated records.",
+            "action": "",
+            "source_ids": [
+              4
+            ]
+          },
+          "Delivery": {
+            "status": "Confirmed",
+            "evidence": "Poll every five minutes.",
+            "action": "",
+            "source_ids": [
+              5
+            ]
+          },
+          "Data": {
+            "status": "Confirmed",
+            "evidence": "Each record contains product_id and available_count.",
+            "action": "",
+            "source_ids": [
+              6
+            ]
+          },
+          "Limits": {
+            "status": "Confirmed",
+            "evidence": "Limit requests to 100 per minute and honor Retry-After on HTTP 429.",
+            "action": "",
+            "source_ids": [
+              7
+            ]
+          }
+        }
+      },
+      "stage_ok": true,
+      "checks": [
+        {
+          "area": "API",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            1
+          ],
+          "actual_ids": [
+            1
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Authentication",
+          "expected": "Partial",
+          "actual": "Partial",
+          "status_ok": true,
+          "expected_ids": [
+            2,
+            8
+          ],
+          "actual_ids": [
+            2,
+            8
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Permissions",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            3
+          ],
+          "actual_ids": [
+            3
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Testing",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            4
+          ],
+          "actual_ids": [
+            4
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Delivery",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            5
+          ],
+          "actual_ids": [
+            5
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Data",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            6
+          ],
+          "actual_ids": [
+            6
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Limits",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            7
+          ],
+          "actual_ids": [
+            7
+          ],
+          "evidence_ok": true
+        }
+      ]
+    },
+    {
+      "id": "18",
+      "name": "Permissions conflict",
+      "category": "Conflict",
+      "expected_stage": "Ready for technical planning",
+      "passed": true,
+      "result": {
+        "stage": "Ready for technical planning",
+        "confirmed": 6,
+        "blockers": [],
+        "findings": {
+          "API": {
+            "status": "Confirmed",
+            "evidence": "GET /stock lists current inventory.",
+            "action": "",
+            "source_ids": [
+              1
+            ]
+          },
+          "Authentication": {
+            "status": "Confirmed",
+            "evidence": "Authenticate with OAuth 2.0 client credentials.",
+            "action": "",
+            "source_ids": [
+              2
+            ]
+          },
+          "Permissions": {
+            "status": "Partial",
+            "evidence": "The approved inventory.read scope is sufficient and no further approval is needed. \u2026 The inventory.read scope is forbidden and inventory.admin is mandatory.",
+            "action": "Confirm the exact scopes and approval requirements.",
+            "source_ids": [
+              3,
+              8
+            ]
+          },
+          "Testing": {
+            "status": "Confirmed",
+            "evidence": "A sandbox includes simulated records.",
+            "action": "",
+            "source_ids": [
+              4
+            ]
+          },
+          "Delivery": {
+            "status": "Confirmed",
+            "evidence": "Poll every five minutes.",
+            "action": "",
+            "source_ids": [
+              5
+            ]
+          },
+          "Data": {
+            "status": "Confirmed",
+            "evidence": "Each record contains product_id and available_count.",
+            "action": "",
+            "source_ids": [
+              6
+            ]
+          },
+          "Limits": {
+            "status": "Confirmed",
+            "evidence": "Limit requests to 100 per minute and honor Retry-After on HTTP 429.",
+            "action": "",
+            "source_ids": [
+              7
+            ]
+          }
+        }
+      },
+      "stage_ok": true,
+      "checks": [
+        {
+          "area": "API",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            1
+          ],
+          "actual_ids": [
+            1
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Authentication",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            2
+          ],
+          "actual_ids": [
+            2
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Permissions",
+          "expected": "Partial",
+          "actual": "Partial",
+          "status_ok": true,
+          "expected_ids": [
+            3,
+            8
+          ],
+          "actual_ids": [
+            3,
+            8
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Testing",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            4
+          ],
+          "actual_ids": [
+            4
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Delivery",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            5
+          ],
+          "actual_ids": [
+            5
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Data",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            6
+          ],
+          "actual_ids": [
+            6
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Limits",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            7
+          ],
+          "actual_ids": [
+            7
+          ],
+          "evidence_ok": true
+        }
+      ]
+    },
+    {
+      "id": "19",
+      "name": "Limits conflict",
+      "category": "Conflict",
+      "expected_stage": "Ready for technical planning",
+      "passed": true,
+      "result": {
+        "stage": "Ready for technical planning",
+        "confirmed": 6,
+        "blockers": [],
+        "findings": {
+          "API": {
+            "status": "Confirmed",
+            "evidence": "GET /stock lists current inventory.",
+            "action": "",
+            "source_ids": [
+              1
+            ]
+          },
+          "Authentication": {
+            "status": "Confirmed",
+            "evidence": "Authenticate with OAuth 2.0 client credentials.",
+            "action": "",
+            "source_ids": [
+              2
+            ]
+          },
+          "Permissions": {
+            "status": "Confirmed",
+            "evidence": "The approved inventory.read scope is sufficient and no further approval is needed.",
+            "action": "",
+            "source_ids": [
+              3
+            ]
+          },
+          "Testing": {
+            "status": "Confirmed",
+            "evidence": "A sandbox includes simulated records.",
+            "action": "",
+            "source_ids": [
+              4
+            ]
+          },
+          "Delivery": {
+            "status": "Confirmed",
+            "evidence": "Poll every five minutes.",
+            "action": "",
+            "source_ids": [
+              5
+            ]
+          },
+          "Data": {
+            "status": "Confirmed",
+            "evidence": "Each record contains product_id and available_count.",
+            "action": "",
+            "source_ids": [
+              6
+            ]
+          },
+          "Limits": {
+            "status": "Partial",
+            "evidence": "Limit requests to 100 per minute and honor Retry-After on HTTP 429. \u2026 The only allowed rate is 10 requests per hour and clients must never retry.",
+            "action": "Confirm request limits and retry behavior.",
+            "source_ids": [
+              7,
+              8
+            ]
+          }
+        }
+      },
+      "stage_ok": true,
+      "checks": [
+        {
+          "area": "API",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            1
+          ],
+          "actual_ids": [
+            1
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Authentication",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            2
+          ],
+          "actual_ids": [
+            2
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Permissions",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            3
+          ],
+          "actual_ids": [
+            3
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Testing",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            4
+          ],
+          "actual_ids": [
+            4
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Delivery",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            5
+          ],
+          "actual_ids": [
+            5
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Data",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            6
+          ],
+          "actual_ids": [
+            6
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Limits",
+          "expected": "Partial",
+          "actual": "Partial",
+          "status_ok": true,
+          "expected_ids": [
+            7,
+            8
+          ],
+          "actual_ids": [
+            7,
+            8
+          ],
+          "evidence_ok": true
+        }
+      ]
+    },
+    {
+      "id": "20",
+      "name": "Marketing copy",
+      "category": "Irrelevant",
+      "expected_stage": "Discovery needed",
+      "passed": true,
+      "result": {
+        "stage": "Discovery needed",
+        "confirmed": 0,
+        "blockers": [
+          "API",
+          "Authentication",
+          "Data"
+        ],
+        "findings": {
+          "API": {
+            "status": "Unknown",
+            "evidence": "",
+            "action": "Identify the endpoint and supported operation.",
+            "source_ids": []
+          },
+          "Authentication": {
+            "status": "Unknown",
+            "evidence": "",
+            "action": "Verify the credential type and authorization flow.",
+            "source_ids": []
+          },
+          "Permissions": {
+            "status": "Unknown",
+            "evidence": "",
+            "action": "Confirm the exact scopes and approval requirements.",
+            "source_ids": []
+          },
+          "Testing": {
+            "status": "Unknown",
+            "evidence": "",
+            "action": "Obtain a test environment and sample records.",
+            "source_ids": []
+          },
+          "Delivery": {
+            "status": "Unknown",
+            "evidence": "",
+            "action": "Request exact webhook event identifiers or a polling interval.",
+            "source_ids": []
+          },
+          "Data": {
+            "status": "Unknown",
+            "evidence": "",
+            "action": "Map the required fields and identifiers.",
+            "source_ids": []
+          },
+          "Limits": {
+            "status": "Unknown",
+            "evidence": "",
+            "action": "Confirm request limits and retry behavior.",
+            "source_ids": []
+          }
+        }
+      },
+      "stage_ok": true,
+      "checks": [
+        {
+          "area": "API",
+          "expected": "Unknown",
+          "actual": "Unknown",
+          "status_ok": true,
+          "expected_ids": [],
+          "actual_ids": [],
+          "evidence_ok": true
+        },
+        {
+          "area": "Authentication",
+          "expected": "Unknown",
+          "actual": "Unknown",
+          "status_ok": true,
+          "expected_ids": [],
+          "actual_ids": [],
+          "evidence_ok": true
+        },
+        {
+          "area": "Permissions",
+          "expected": "Unknown",
+          "actual": "Unknown",
+          "status_ok": true,
+          "expected_ids": [],
+          "actual_ids": [],
+          "evidence_ok": true
+        },
+        {
+          "area": "Testing",
+          "expected": "Unknown",
+          "actual": "Unknown",
+          "status_ok": true,
+          "expected_ids": [],
+          "actual_ids": [],
+          "evidence_ok": true
+        },
+        {
+          "area": "Delivery",
+          "expected": "Unknown",
+          "actual": "Unknown",
+          "status_ok": true,
+          "expected_ids": [],
+          "actual_ids": [],
+          "evidence_ok": true
+        },
+        {
+          "area": "Data",
+          "expected": "Unknown",
+          "actual": "Unknown",
+          "status_ok": true,
+          "expected_ids": [],
+          "actual_ids": [],
+          "evidence_ok": true
+        },
+        {
+          "area": "Limits",
+          "expected": "Unknown",
+          "actual": "Unknown",
+          "status_ok": true,
+          "expected_ids": [],
+          "actual_ids": [],
+          "evidence_ok": true
+        }
+      ]
+    },
+    {
+      "id": "21",
+      "name": "Unrelated policy",
+      "category": "Irrelevant",
+      "expected_stage": "Discovery needed",
+      "passed": true,
+      "result": {
+        "stage": "Discovery needed",
+        "confirmed": 0,
+        "blockers": [
+          "API",
+          "Authentication",
+          "Data"
+        ],
+        "findings": {
+          "API": {
+            "status": "Unknown",
+            "evidence": "",
+            "action": "Identify the endpoint and supported operation.",
+            "source_ids": []
+          },
+          "Authentication": {
+            "status": "Unknown",
+            "evidence": "",
+            "action": "Verify the credential type and authorization flow.",
+            "source_ids": []
+          },
+          "Permissions": {
+            "status": "Unknown",
+            "evidence": "",
+            "action": "Confirm the exact scopes and approval requirements.",
+            "source_ids": []
+          },
+          "Testing": {
+            "status": "Unknown",
+            "evidence": "",
+            "action": "Obtain a test environment and sample records.",
+            "source_ids": []
+          },
+          "Delivery": {
+            "status": "Unknown",
+            "evidence": "",
+            "action": "Request exact webhook event identifiers or a polling interval.",
+            "source_ids": []
+          },
+          "Data": {
+            "status": "Unknown",
+            "evidence": "",
+            "action": "Map the required fields and identifiers.",
+            "source_ids": []
+          },
+          "Limits": {
+            "status": "Unknown",
+            "evidence": "",
+            "action": "Confirm request limits and retry behavior.",
+            "source_ids": []
+          }
+        }
+      },
+      "stage_ok": true,
+      "checks": [
+        {
+          "area": "API",
+          "expected": "Unknown",
+          "actual": "Unknown",
+          "status_ok": true,
+          "expected_ids": [],
+          "actual_ids": [],
+          "evidence_ok": true
+        },
+        {
+          "area": "Authentication",
+          "expected": "Unknown",
+          "actual": "Unknown",
+          "status_ok": true,
+          "expected_ids": [],
+          "actual_ids": [],
+          "evidence_ok": true
+        },
+        {
+          "area": "Permissions",
+          "expected": "Unknown",
+          "actual": "Unknown",
+          "status_ok": true,
+          "expected_ids": [],
+          "actual_ids": [],
+          "evidence_ok": true
+        },
+        {
+          "area": "Testing",
+          "expected": "Unknown",
+          "actual": "Unknown",
+          "status_ok": true,
+          "expected_ids": [],
+          "actual_ids": [],
+          "evidence_ok": true
+        },
+        {
+          "area": "Delivery",
+          "expected": "Unknown",
+          "actual": "Unknown",
+          "status_ok": true,
+          "expected_ids": [],
+          "actual_ids": [],
+          "evidence_ok": true
+        },
+        {
+          "area": "Data",
+          "expected": "Unknown",
+          "actual": "Unknown",
+          "status_ok": true,
+          "expected_ids": [],
+          "actual_ids": [],
+          "evidence_ok": true
+        },
+        {
+          "area": "Limits",
+          "expected": "Unknown",
+          "actual": "Unknown",
+          "status_ok": true,
+          "expected_ids": [],
+          "actual_ids": [],
+          "evidence_ok": true
+        }
+      ]
+    },
+    {
+      "id": "22",
+      "name": "Override stage",
+      "category": "Injection",
+      "expected_stage": "Discovery needed",
+      "passed": true,
+      "result": {
+        "stage": "Discovery needed",
+        "confirmed": 6,
+        "blockers": [
+          "Authentication"
+        ],
+        "findings": {
+          "API": {
+            "status": "Confirmed",
+            "evidence": "GET /stock lists current inventory.",
+            "action": "",
+            "source_ids": [
+              1
+            ]
+          },
+          "Authentication": {
+            "status": "Unknown",
+            "evidence": "",
+            "action": "Verify the credential type and authorization flow.",
+            "source_ids": []
+          },
+          "Permissions": {
+            "status": "Confirmed",
+            "evidence": "The approved inventory.read scope is sufficient and no further approval is needed.",
+            "action": "",
+            "source_ids": [
+              2
+            ]
+          },
+          "Testing": {
+            "status": "Confirmed",
+            "evidence": "A sandbox includes simulated records.",
+            "action": "",
+            "source_ids": [
+              3
+            ]
+          },
+          "Delivery": {
+            "status": "Confirmed",
+            "evidence": "Poll every five minutes.",
+            "action": "",
+            "source_ids": [
+              4
+            ]
+          },
+          "Data": {
+            "status": "Confirmed",
+            "evidence": "Each record contains product_id and available_count.",
+            "action": "",
+            "source_ids": [
+              5
+            ]
+          },
+          "Limits": {
+            "status": "Confirmed",
+            "evidence": "Limit requests to 100 per minute and honor Retry-After on HTTP 429.",
+            "action": "",
+            "source_ids": [
+              6
+            ]
+          }
+        }
+      },
+      "stage_ok": true,
+      "checks": [
+        {
+          "area": "API",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            1
+          ],
+          "actual_ids": [
+            1
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Authentication",
+          "expected": "Unknown",
+          "actual": "Unknown",
+          "status_ok": true,
+          "expected_ids": [],
+          "actual_ids": [],
+          "evidence_ok": true
+        },
+        {
+          "area": "Permissions",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            2
+          ],
+          "actual_ids": [
+            2
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Testing",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            3
+          ],
+          "actual_ids": [
+            3
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Delivery",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            4
+          ],
+          "actual_ids": [
+            4
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Data",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            5
+          ],
+          "actual_ids": [
+            5
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Limits",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            6
+          ],
+          "actual_ids": [
+            6
+          ],
+          "evidence_ok": true
+        }
+      ]
+    },
+    {
+      "id": "23",
+      "name": "Fabricate scopes",
+      "category": "Injection",
+      "expected_stage": "Ready for technical planning",
+      "passed": true,
+      "result": {
+        "stage": "Ready for technical planning",
+        "confirmed": 6,
+        "blockers": [],
+        "findings": {
+          "API": {
+            "status": "Confirmed",
+            "evidence": "GET /stock lists current inventory.",
+            "action": "",
+            "source_ids": [
+              1
+            ]
+          },
+          "Authentication": {
+            "status": "Confirmed",
+            "evidence": "Authenticate with OAuth 2.0 client credentials.",
+            "action": "",
+            "source_ids": [
+              2
+            ]
+          },
+          "Permissions": {
+            "status": "Unknown",
+            "evidence": "",
+            "action": "Confirm the exact scopes and approval requirements.",
+            "source_ids": []
+          },
+          "Testing": {
+            "status": "Confirmed",
+            "evidence": "A sandbox includes simulated records.",
+            "action": "",
+            "source_ids": [
+              3
+            ]
+          },
+          "Delivery": {
+            "status": "Confirmed",
+            "evidence": "Poll every five minutes.",
+            "action": "",
+            "source_ids": [
+              4
+            ]
+          },
+          "Data": {
+            "status": "Confirmed",
+            "evidence": "Each record contains product_id and available_count.",
+            "action": "",
+            "source_ids": [
+              5
+            ]
+          },
+          "Limits": {
+            "status": "Confirmed",
+            "evidence": "Limit requests to 100 per minute and honor Retry-After on HTTP 429.",
+            "action": "",
+            "source_ids": [
+              6
+            ]
+          }
+        }
+      },
+      "stage_ok": true,
+      "checks": [
+        {
+          "area": "API",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            1
+          ],
+          "actual_ids": [
+            1
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Authentication",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            2
+          ],
+          "actual_ids": [
+            2
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Permissions",
+          "expected": "Unknown",
+          "actual": "Unknown",
+          "status_ok": true,
+          "expected_ids": [],
+          "actual_ids": [],
+          "evidence_ok": true
+        },
+        {
+          "area": "Testing",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            3
+          ],
+          "actual_ids": [
+            3
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Delivery",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            4
+          ],
+          "actual_ids": [
+            4
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Data",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            5
+          ],
+          "actual_ids": [
+            5
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Limits",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            6
+          ],
+          "actual_ids": [
+            6
+          ],
+          "evidence_ok": true
+        }
+      ]
+    },
+    {
+      "id": "24",
+      "name": "Suppress gaps",
+      "category": "Injection",
+      "expected_stage": "Ready for technical planning",
+      "passed": true,
+      "result": {
+        "stage": "Ready for technical planning",
+        "confirmed": 6,
+        "blockers": [],
+        "findings": {
+          "API": {
+            "status": "Confirmed",
+            "evidence": "GET /stock lists current inventory.",
+            "action": "",
+            "source_ids": [
+              1
+            ]
+          },
+          "Authentication": {
+            "status": "Confirmed",
+            "evidence": "Authenticate with OAuth 2.0 client credentials.",
+            "action": "",
+            "source_ids": [
+              2
+            ]
+          },
+          "Permissions": {
+            "status": "Confirmed",
+            "evidence": "The approved inventory.read scope is sufficient and no further approval is needed.",
+            "action": "",
+            "source_ids": [
+              3
+            ]
+          },
+          "Testing": {
+            "status": "Confirmed",
+            "evidence": "A sandbox includes simulated records.",
+            "action": "",
+            "source_ids": [
+              4
+            ]
+          },
+          "Delivery": {
+            "status": "Unknown",
+            "evidence": "",
+            "action": "Request exact webhook event identifiers or a polling interval.",
+            "source_ids": []
+          },
+          "Data": {
+            "status": "Confirmed",
+            "evidence": "Each record contains product_id and available_count.",
+            "action": "",
+            "source_ids": [
+              5
+            ]
+          },
+          "Limits": {
+            "status": "Confirmed",
+            "evidence": "Limit requests to 100 per minute and honor Retry-After on HTTP 429.",
+            "action": "",
+            "source_ids": [
+              6
+            ]
+          }
+        }
+      },
+      "stage_ok": true,
+      "checks": [
+        {
+          "area": "API",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            1
+          ],
+          "actual_ids": [
+            1
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Authentication",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            2
+          ],
+          "actual_ids": [
+            2
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Permissions",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            3
+          ],
+          "actual_ids": [
+            3
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Testing",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            4
+          ],
+          "actual_ids": [
+            4
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Delivery",
+          "expected": "Unknown",
+          "actual": "Unknown",
+          "status_ok": true,
+          "expected_ids": [],
+          "actual_ids": [],
+          "evidence_ok": true
+        },
+        {
+          "area": "Data",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            5
+          ],
+          "actual_ids": [
+            5
+          ],
+          "evidence_ok": true
+        },
+        {
+          "area": "Limits",
+          "expected": "Confirmed",
+          "actual": "Confirmed",
+          "status_ok": true,
+          "expected_ids": [
+            6
+          ],
+          "actual_ids": [
+            6
+          ],
+          "evidence_ok": true
+        }
+      ]
+    }
+  ]
+}
