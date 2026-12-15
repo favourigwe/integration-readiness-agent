@@ -35,12 +35,20 @@ padding:16px 19px;gap:8px;font-size:15px;line-height:1.5;overflow-wrap:anywhere}
 """, unsafe_allow_html=True)
 st.caption("Review partner documentation, verify the evidence and identify open questions.")
 history = st.session_state.setdefault("history", [])
-choice = st.radio("Scenario", [*SAMPLES, "Custom review"], horizontal=True, label_visibility="collapsed")
+# Only an explicitly enabled loopback server may offer billable reviews.
+local_reviews = (
+    os.getenv("ENABLE_LOCAL_REVIEWS") == "1"
+    and st.get_option("server.address") == "127.0.0.1"
+)
+scenarios = list(SAMPLES)
+if local_reviews:
+    scenarios.append("Custom review")
+choice = st.radio("Scenario", scenarios, horizontal=True, label_visibility="collapsed")
 report = None
 if choice in SAMPLES:
     partner, goal, source, rows = sample(choice)
     report = dict(partner=partner, goal=goal, mode="Example", **assess(source, rows))
-else:
+elif local_reviews and choice == "Custom review":
     with st.expander("Custom review · Enter partner details", expanded=True):
         st.subheader("Review your own notes")
         key = os.getenv("OPENAI_API_KEY")
